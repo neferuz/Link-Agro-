@@ -1,0 +1,612 @@
+.analytics-panel {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+}
+
+.panel-header h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #171717;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: rgba(23, 23, 23, 0.6);
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: #171717;
+}
+
+.panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #10b981;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loading-state p {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #171717;
+}
+
+.loading-subtitle {
+  font-size: 0.85rem;
+  color: rgba(23, 23, 23, 0.6);
+  font-weight: normal;
+}
+
+/* Секции */
+.section {
+  background: #ffffff;
+  border-radius: 30px;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.section:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.section-header svg {
+  color: #10b981;
+  stroke: #10b981;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.section-header h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: #171717;
+  line-height: 1.4;
+}
+
+/* Таблица индексов */
+.indices-table {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  margin-top: 0.5rem;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.02);
+  font-weight: 600;
+  font-size: 0.7rem;
+  color: rgba(23, 23, 23, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 12px;
+  padding: 12px 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.03);
+  font-size: 0.85rem;
+  transition: background 0.2s ease;
+  align-items: center;
+  min-height: 50px;
+}
+
+.table-row:hover {
+  background: rgba(16, 185, 129, 0.04);
+}
+
+.index-name {
+  font-weight: 600;
+  color: #171717;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.index-value {
+  font-weight: 700;
+  color: #10b981;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.index-interpretation {
+  font-size: 0.75rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.4;
+  word-break: break-word;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Анализ почвы */
+.soil-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.soil-item {
+  background: rgba(0, 0, 0, 0.02);
+  padding: 0.875rem;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  min-height: 70px;
+}
+
+.soil-item:hover {
+  background: rgba(16, 185, 129, 0.05);
+  border-color: rgba(16, 185, 129, 0.25);
+  transform: translateY(-1px);
+}
+
+.soil-label {
+  font-size: 0.8rem;
+  color: rgba(23, 23, 23, 0.7);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.soil-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #171717;
+  line-height: 1.5;
+}
+
+/* Анализ влаги */
+.moisture-content {
+  margin-top: 0.5rem;
+}
+
+.moisture-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.moisture-bar .moisture-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.moisture-bar .moisture-item span {
+  font-size: 0.8rem;
+  color: rgba(23, 23, 23, 0.7);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.progress-bar {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 14px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.moisture-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 12px;
+  font-size: 0.8rem;
+  color: #171717;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.moisture-status svg {
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+/* Проблемы */
+.problems-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.problems-list li {
+  padding: 0.75rem 0.875rem;
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 16px;
+  font-size: 0.8rem;
+  color: #171717;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.problems-list li:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  transform: translateX(2px);
+}
+
+.problem-item {
+  padding: 0.75rem 0.875rem;
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 16px;
+  font-size: 0.8rem;
+  color: #171717;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.problem-item:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  transform: translateX(2px);
+}
+
+/* ML-прогноз */
+.yield-content {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.yield-potential {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.yield-potential span {
+  font-size: 0.8rem;
+  color: rgba(23, 23, 23, 0.7);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.potential-score {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.score-bar {
+  flex: 1;
+  height: 24px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.score-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+  transition: width 0.3s ease;
+  border-radius: 12px;
+}
+
+.score-value {
+  font-weight: 700;
+  color: #10b981;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.recommended-crops {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.recommended-crops span:first-child {
+  font-size: 0.8rem;
+  color: rgba(23, 23, 23, 0.7);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.crops-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.crop-badge {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  line-height: 1.4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.crop-badge:hover {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+}
+
+.crop-badge svg {
+  flex-shrink: 0;
+  color: #10b981;
+  stroke: #10b981;
+}
+
+.forecasts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.forecasts .forecast-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 12px;
+  gap: 1rem;
+  min-height: 44px;
+}
+
+.forecasts .forecast-item span {
+  font-size: 0.8rem;
+  color: rgba(23, 23, 23, 0.7);
+  font-weight: 500;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.forecasts .forecast-item strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #10b981;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.area-info {
+  margin-top: 0.5rem;
+  padding: 0.875rem 1rem;
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #171717;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.area-info strong {
+  color: #10b981;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Weather Grid */
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.weather-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  min-height: 60px;
+}
+
+.weather-item:hover {
+  background: rgba(16, 185, 129, 0.05);
+  border-color: rgba(16, 185, 129, 0.25);
+  transform: translateY(-1px);
+}
+
+.weather-item svg {
+  color: #10b981;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.weather-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.weather-label {
+  font-size: 0.75rem;
+  color: rgba(23, 23, 23, 0.7);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.weather-value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #171717;
+  line-height: 1.5;
+}
+
+/* Scrollbar */
+.panel-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.panel-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.panel-content::-webkit-scrollbar-thumb {
+  background: rgba(23, 23, 23, 0.18);
+  border-radius: 999px;
+}
+
+.panel-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(23, 23, 23, 0.28);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .panel-header {
+    padding: 1rem;
+  }
+  
+  .panel-content {
+    padding: 0.875rem;
+  }
+  
+  .section {
+    padding: 0.875rem;
+    border-radius: 24px;
+  }
+  
+  .soil-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .weather-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .panel-header h2 {
+    font-size: 1rem;
+  }
+  
+  .section-header h3 {
+    font-size: 0.85rem;
+  }
+}
