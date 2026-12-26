@@ -54,7 +54,7 @@ function Login() {
           <div className="form-group">
             <label htmlFor="email">Email</label>
             <input
-              type="email"
+              type={import.meta.env.DEV ? 'text' : 'email'}
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}

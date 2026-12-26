@@ -47,7 +47,28 @@ export function registerUser(userData) {
  */
 export function loginUser(email, password) {
   const users = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
-  const user = users.find(u => u.email === email && u.password === password)
+  let user = users.find(u => u.email === email && u.password === password)
+
+  // Только локальная разработка (npm run dev): пускаем с любым логином и паролем.
+  // В production-сборке этот блок не работает.
+  if (!user && import.meta.env.DEV) {
+    user = users.find(u => u.email === email)
+
+    if (!user) {
+      user = {
+        id: Date.now().toString(),
+        fullName: email.split('@')[0],
+        email,
+        password,
+        role: email.toLowerCase().startsWith('bank') ? 'bank' : 'farmer',
+        createdAt: new Date().toISOString(),
+        lands: [],
+        applications: []
+      }
+      users.push(user)
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(users))
+    }
+  }
   
   if (!user) {
     throw new Error('Неверный email или пароль')
